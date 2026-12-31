@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   docker-amd:
-    runs-on: ubuntu-22.04
+    runs-on: instabox-medium
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -90,7 +90,7 @@ jobs:
 
   combine-manifests:
     needs: [docker-amd, docker-arm]
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -136,7 +136,7 @@ jobs:
   generate-release:
     needs: [combine-manifests]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     permissions:
       contents: write
     outputs:
@@ -182,7 +182,7 @@ jobs:
   sync-version:
     needs: [generate-release]
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: instabox-medium
     env:
       NPM_VERSION: ${{ needs.generate-release.outputs.npm_version }}
     steps:
